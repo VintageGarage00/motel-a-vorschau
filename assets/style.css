@@ -915,3 +915,4 @@ h1.split em{display:inline}
 .l3d.spin.first{animation:l3dFade .5s var(--ease) both}
 @keyframes l3dFade{from{opacity:0}to{opacity:1}}
 @media (hover:none){.card-media img.alt{display:none}}
+main{animation-fill-mode:backwards!important}body.entering main{animation:none}
