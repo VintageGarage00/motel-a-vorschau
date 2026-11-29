@@ -144,19 +144,19 @@
   } else $$(".sec, .seal-dock").forEach(function (el) { el.classList.add("seen"); });
   $$(".scroll-ind").forEach(function (a) { a.addEventListener("click", function (e) { e.preventDefault(); var t = $(a.getAttribute("href")); if (t) window.scrollTo({ top: t.getBoundingClientRect().top + scrollY - 70, behavior: reduce ? "auto" : "smooth" }); }); });
 
-  /* V4: logo images – fall back to local file if the original server is unreachable */
-  $$("img.lc").forEach(function (im) {
-    var fb = function () {
-      if (im.dataset.done) return; im.dataset.done = "1";
-      im.removeAttribute("srcset"); im.src = im.dataset.fallback;
-      var box = im.closest(".l3d, .seal"); if (box) box.classList.add("local");
-    };
-    if (im.complete && im.naturalWidth === 0) fb(); else im.addEventListener("error", fb);
-  });
+  /* V4: logo – use the original high-res file; fall back to the local copy if the original server is unreachable */
+  var brand = $$(".l3d, .seal"), logoOk = false;
+  if (brand.length) {
+    var probe = new Image();
+    probe.onload = function () { logoOk = true; };
+    probe.onerror = function () { brand.forEach(function (b) { b.classList.add("local"); }); logoOk = true; };
+    probe.referrerPolicy = "no-referrer";
+    probe.src = "https://motel-a-bottrop.de/wp-content/uploads/2021/12/Motel-A-1536x531.png";
+  }
 
   /* V4: 3D logo – slow 360° rotation, gold sheen, settles; tap to replay; subtle tilt */
   if (l3d) {
-    var front = $(".lfront img", l3d), started = false;
+    var started = false;
     var spin = function () {
       if (reduce) { l3d.classList.add("ready"); return; }
       l3d.classList.remove("spin", "idle"); void l3d.offsetWidth;
@@ -164,7 +164,7 @@
       clearTimeout(l3d._t); l3d._t = setTimeout(function () { l3d.classList.remove("spin"); l3d.classList.add("idle"); }, 5600);
     };
     var go = function () { if (started) return; started = true; setTimeout(spin, 250); };
-    if (front.complete && front.naturalWidth) go(); else { front.addEventListener("load", go); front.addEventListener("error", function () { setTimeout(go, 60); }); setTimeout(go, 2500); }
+    (function wait(n) { if (logoOk || n > 50) go(); else setTimeout(function () { wait(n + 1); }, 50); })(0);
     l3d.addEventListener("click", function () { if (!l3d.classList.contains("spin")) spin(); });
     var tilt = $(".l3d-tilt", l3d);
     if (!reduce && matchMedia("(hover:hover)").matches) {

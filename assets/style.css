@@ -891,3 +891,19 @@ h1.split em{display:inline}
 .seal-dock.sm .dock-cap{left:auto;right:var(--pad)}
 .lb-btn,.lb-count{z-index:5}.lb-stage{position:relative;z-index:1}
 .s-grid>*,.feat>*,.intro-grid>*{min-width:0}
+/* V4.1 – logo faces as cropped backgrounds (true backface handling in all browsers) */
+:root{--lg:url("https://motel-a-bottrop.de/wp-content/uploads/2021/12/Motel-A-1536x531.png")}
+.l3d.local,.seal.local{--lg:url("/img/logo.png")}
+.lf{background-image:var(--lg);background-repeat:no-repeat;background-size:114.885% auto;background-position:49.75% 51.4%;overflow:visible}
+.l3d.local .lf{background-size:100% 100%;background-position:0 0}
+.lfront{filter:drop-shadow(0 0 22px rgba(230,207,159,.22))}
+.lback{filter:brightness(.92) saturate(1.05)}
+.lx{filter:brightness(.42) sepia(.55) saturate(1.5)}
+.lshine{filter:brightness(2.1) saturate(.35) contrast(1.15);-webkit-mask-image:linear-gradient(100deg,transparent 0 38%,#000 50%,transparent 62% 100%);mask-image:linear-gradient(100deg,transparent 0 38%,#000 50%,transparent 62% 100%);-webkit-mask-size:300% 100%;mask-size:300% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:130% 0;mask-position:130% 0;opacity:0}
+.l3d.spin .lshine{animation:l3dShine 1.9s cubic-bezier(.45,0,.2,1) 3.65s both}
+.l3d.idle .lshine{opacity:1;animation:l3dShineLoop 9s cubic-bezier(.45,0,.2,1) 2s infinite}
+.seal-a{background-image:var(--lg);background-repeat:no-repeat;background-size:862.92% auto;background-position:92.93% 30.6%}
+.seal.local .seal-a{background-size:741.2% auto;background-position:100% 0}
+@media (prefers-reduced-motion:reduce){.lshine{display:none}}
+.lx,.ly{-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.ly{transform:translateZ(var(--z)) rotateY(180deg);filter:brightness(.42) sepia(.55) saturate(1.5)}
