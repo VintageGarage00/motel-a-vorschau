@@ -543,7 +543,7 @@ h2 em,h1 em{background:linear-gradient(100deg,#e8d4a8,#cdb07a 45%,#e3bfae);-webk
 .intro-stage{perspective:900px}
 .intro-logo{position:relative;width:min(64vw,360px);transform-style:preserve-3d;will-change:transform}
 .intro-logo img{width:100%;height:auto;display:block;backface-visibility:visible;filter:drop-shadow(0 0 18px rgba(205,176,122,.25))}
-.intro-sheen{position:absolute;inset:-10% -20%;background:linear-gradient(105deg,transparent 35%,rgba(255,240,205,.0) 40%,rgba(255,240,205,.75) 50%,rgba(255,240,205,0) 60%,transparent 65%);mix-blend-mode:screen;transform:translateX(-120%);-webkit-mask:url(../img/logo.png) center/83% auto no-repeat;mask:url(../img/logo.png) center/83% auto no-repeat}
+.intro-sheen{position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 42%,rgba(255,242,210,.9) 50%,transparent 58%);background-size:300% 100%;background-position:130% 0;background-repeat:no-repeat;mix-blend-mode:screen;-webkit-mask:url(../img/logo.png) center/100% 100% no-repeat;mask:url(../img/logo.png) center/100% 100% no-repeat}
 .intro-line{position:absolute;left:50%;top:calc(50% + min(10vw,62px));width:0;height:1px;background:linear-gradient(90deg,transparent,#cdb07a,transparent);transform:translateX(-50%)}
 .intro.play .intro-logo{animation:logoSpin 2.3s cubic-bezier(.65,0,.25,1) .25s both}
 .intro.play .intro-sheen{animation:sheen 1.4s ease-in-out 1.15s both}
@@ -551,7 +551,7 @@ h2 em,h1 em{background:linear-gradient(100deg,#e8d4a8,#cdb07a 45%,#e3bfae);-webk
 .intro.play.out{animation:introOut .7s var(--ease) both}
 .intro.play.out .intro-logo{animation:none;transform:translate(var(--tx,0),var(--ty,0)) scale(var(--ts,.2));transition:transform .75s cubic-bezier(.65,0,.25,1)}
 @keyframes logoSpin{0%{transform:rotateY(0) scale(.92);opacity:0}12%{opacity:1}100%{transform:rotateY(360deg) scale(1);opacity:1}}
-@keyframes sheen{to{transform:translateX(120%)}}
+@keyframes sheen{to{background-position:-30% 0}}
 @keyframes line{to{width:min(52vw,300px)}}
 @keyframes introOut{0%{opacity:1}100%{opacity:0;visibility:hidden}}
 .intro.page{transition:opacity .35s var(--ease)}
