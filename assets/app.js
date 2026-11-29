@@ -160,7 +160,7 @@
     var spin = function () {
       if (reduce) { l3d.classList.add("ready"); return; }
       l3d.classList.remove("spin", "idle"); void l3d.offsetWidth;
-      l3d.classList.add("ready", "spin");
+      l3d.classList.add("ready", "spin"); if (!l3d.dataset.once) { l3d.dataset.once = "1"; l3d.classList.add("first"); } else l3d.classList.remove("first");
       clearTimeout(l3d._t); l3d._t = setTimeout(function () { l3d.classList.remove("spin"); l3d.classList.add("idle"); }, 5600);
     };
     var go = function () { if (started) return; started = true; setTimeout(spin, 250); };

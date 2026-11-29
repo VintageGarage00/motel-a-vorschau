@@ -907,3 +907,11 @@ h1.split em{display:inline}
 @media (prefers-reduced-motion:reduce){.lshine{display:none}}
 .lx,.ly{-webkit-backface-visibility:hidden;backface-visibility:hidden}
 .ly{transform:translateZ(var(--z)) rotateY(180deg);filter:brightness(.42) sepia(.55) saturate(1.5)}
+/* opacity inside a 3D context flattens it – fade the outer box instead */
+@keyframes l3dSpin{
+ 0%{transform:translate3d(0,26px,-60px) rotateX(16deg) rotateY(0deg) scale(.86)}
+ 86%{transform:translate3d(0,0,0) rotateX(0deg) rotateY(360deg) scale(1.025)}
+ 100%{transform:translate3d(0,0,0) rotateX(0deg) rotateY(360deg) scale(1)}}
+.l3d.spin.first{animation:l3dFade .5s var(--ease) both}
+@keyframes l3dFade{from{opacity:0}to{opacity:1}}
+@media (hover:none){.card-media img.alt{display:none}}
