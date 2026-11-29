@@ -1,0 +1,3 @@
+# Vorschau: Suchmaschinen ausgesperrt. Für den Livegang PREVIEW=False setzen.
+User-agent: *
+Disallow: /
