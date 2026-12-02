@@ -17,7 +17,7 @@
 <link rel="preload" href="fonts/bebas-neue.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="img/start-1920.webp" imagesrcset="img/start-1000.webp 1000w, img/start-1920.webp 1920w" imagesizes="100vw" fetchpriority="high">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"LocalBusiness","@id":"https://ap-gebaeudeservice.de/#firma","name":"AP Gebäudeservice GmbH","description":"Full-Service-Gebäudedienstleister in Düsseldorf: Gebäudereinigung, Glas- und Fassadenreinigung, Unterhaltsreinigung, Treppenhausreinigung, Baureinigung, Tiefgaragen- und Parkplatzreinigung, Winterdienst, Hausmeisterservice, Entrümpelung, Graffitientfernung und Grünpflege.","url":"https://ap-gebaeudeservice.de/","telephone":"+49 211 70040464","email":"info@ap-gebaeudeservice.de","address":{"@type":"PostalAddress","streetAddress":"Hoffeldstraße 104, Halle 8","postalCode":"40235","addressLocality":"Düsseldorf","addressCountry":"DE"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"08:00","closes":"18:00"}],"areaServed":{"@type":"City","name":"Düsseldorf"}}
+{"@context":"https://schema.org","@type":"LocalBusiness","@id":"https://ap-gebaeudeservice.de/#firma","name":"AP Gebäudeservice GmbH","description":"Full-Service-Gebäudedienstleister in Düsseldorf: Gebäudereinigung, Glas- und Fassadenreinigung, Unterhaltsreinigung, Treppenhausreinigung, Baureinigung, Tiefgaragen- und Parkplatzreinigung, Winterdienst, Hausmeisterservice, Entrümpelung, Graffitientfernung und Grünpflege.","url":"https://ap-gebaeudeservice.de/","telephone":"+49 211 70040464","email":"info@ap-gebaeudeservice.de","address":{"@type":"PostalAddress","streetAddress":"Hoffeldstraße 104, Halle 8","postalCode":"40235","addressLocality":"Düsseldorf","addressCountry":"DE"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"08:00","closes":"18:00"}],"areaServed":{"@type":"City","name":"Düsseldorf"},"sameAs":["https://www.instagram.com/apgebaudeservice/"]}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
@@ -68,6 +68,7 @@
   .top .wrap{display:flex;justify-content:space-between;gap:14px;padding-top:8px;padding-bottom:8px}
   .top b{color:#fff}
   .top .g{color:#ffcc33;letter-spacing:2px}
+  .top a.gr,.top .igl{color:inherit}
 
   /* Navigation */
   .nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line);transition:box-shadow .3s}
@@ -288,21 +289,61 @@
   .refnote{margin-top:22px;color:var(--muted);font-size:.9rem}
 
   /* Bewertungen */
-  .revs{display:grid;grid-template-columns:.85fr 2fr;gap:20px;align-items:stretch}
-  .score{background:var(--ink);color:#fff;border-radius:22px;padding:32px;display:flex;flex-direction:column;justify-content:center;gap:4px}
-  .score .gl{display:flex;align-items:center;gap:8px;font-weight:700;color:#fff;font-size:.95rem}
-  .score b{font-family:"Bebas Neue";font-weight:400;font-size:4.6rem;line-height:.9;margin-top:10px}
-  .score .st{color:#f5b301;font-size:1.4rem;letter-spacing:3px}
-  .score span{color:#aeb6c1;font-size:.9rem}
-  .score .btn{margin-top:18px;align-self:flex-start}
-  .revlist{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-  .rev{background:var(--bg2);border-radius:20px;padding:24px 26px;position:relative;display:flex;flex-direction:column}
-  .rev::before{content:"“";position:absolute;right:20px;top:2px;font-family:Georgia,serif;font-size:4.5rem;color:#d7dde5;line-height:1}
-  .rev .st{color:#f5b301;letter-spacing:2px;margin-bottom:8px;font-size:.95rem}
-  .rev p{color:var(--ink);font-size:.98rem;flex:1}
-  .rev small{display:block;margin-top:12px;color:var(--muted);font-weight:600}
-  .revnote{margin-top:14px;color:var(--muted);font-size:.8rem}
-
+  .rhead{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:30px}
+  .rscore{display:flex;align-items:center;gap:22px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:22px;padding:16px 16px 16px 24px;box-shadow:0 24px 50px -36px rgba(13,16,20,.45)}
+  .rsbig{display:flex;align-items:center;gap:14px}
+  .rsbig>b{font-family:"Bebas Neue";font-weight:400;font-size:3.6rem;line-height:.85;color:var(--ink)}
+  .rsbig>span{display:grid;gap:4px}
+  .rst{color:#f5b301;letter-spacing:2px;font-size:1.05rem;line-height:1}
+  .rsg{display:flex;align-items:center;gap:7px;font-size:.9rem;color:var(--ink)}
+  .gg{width:18px;height:18px;flex:none}
+  .rscore .btn{padding:13px 18px;font-size:.88rem}
+  .rscore .btn .ico{width:16px;height:16px}
+  .rcar{position:relative}
+  .rtrack{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 40px)/3);gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:6px 2px 24px;scrollbar-width:none;overscroll-behavior-x:contain}
+  .rtrack::-webkit-scrollbar{display:none}
+  .rtrack:focus-visible{outline-offset:6px}
+  .rcard{scroll-snap-align:start;background:var(--bg2);border:1px solid transparent;border-radius:22px;padding:26px 26px 22px;display:flex;flex-direction:column;position:relative;transition:transform .35s var(--ease),box-shadow .35s,background .35s,border-color .35s}
+  .rcard::before{content:"“";position:absolute;right:22px;top:6px;font-family:Georgia,serif;font-size:4.6rem;line-height:1;color:#dde3ea;transition:color .35s}
+  .rcard:hover{transform:translateY(-4px);background:#fff;border-color:var(--line);box-shadow:0 30px 50px -34px rgba(13,16,20,.45)}
+  .rcard:hover::before{color:#c8eef7}
+  .rtop{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+  .rtxt{flex:1}
+  .rtxt p{color:var(--ink);font-size:.97rem;line-height:1.6;display:-webkit-box;-webkit-line-clamp:7;-webkit-box-orient:vertical;overflow:hidden}
+  .rcard.open .rtxt p{-webkit-line-clamp:unset;display:block}
+  .rmore{align-self:flex-start;background:none;border:0;color:var(--deep);font-weight:700;font-size:.85rem;cursor:pointer;padding:8px 0 0}
+  .rcard figcaption{display:flex;align-items:center;gap:12px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+  .av{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--aqua2),var(--deep));color:#fff;font-weight:800;display:grid;place-items:center;flex:none}
+  .rcard figcaption b{display:block;color:var(--ink);font-size:.95rem;line-height:1.2}
+  .rcard figcaption small{color:var(--muted);font-size:.78rem}
+  .rctl{display:flex;align-items:center;gap:20px;margin-top:6px}
+  .rprog{flex:1;height:3px;background:var(--line);border-radius:3px;overflow:hidden}
+  .rprog i{display:block;height:100%;width:30%;background:var(--ink);border-radius:3px;transition:transform .3s,width .3s}
+  .rbtns{display:flex;gap:10px}
+  .rbtn{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--line);background:#fff;color:var(--ink);font-size:1.1rem;cursor:pointer;transition:.2s}
+  .rbtn:hover:not(:disabled){background:var(--ink);color:#fff;border-color:var(--ink)}
+  .rbtn:disabled{opacity:.35;cursor:default}
+  .revnote{margin-top:16px;color:var(--muted);font-size:.8rem}
+  .igl{display:inline-flex;align-items:center;gap:8px}
+  .igl svg{width:18px;height:18px;flex:none}
+  .top .igl:hover,.top a.gr:hover{color:#fff}
+  .fsoc{display:flex;gap:10px;margin-top:14px}
+  .fsoc a{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:8px 14px;color:#fff;font-size:.85rem;transition:.2s}
+  .fsoc a:hover{background:#fff;color:var(--ink)}
+  .fsoc svg{width:17px;height:17px}
+  .mmenu .msoc{display:flex;justify-content:center;gap:10px;margin-top:12px}
+  .mmenu .msoc a{display:inline-flex;align-items:center;gap:8px;color:#fff;font-size:.88rem;border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:9px 16px}
+  .mmenu .msoc svg{width:17px;height:17px}
+  @media (max-width:1060px){.rtrack{grid-auto-columns:calc((100% - 20px)/2)}}
+  @media (max-width:640px){
+    .rscore{width:100%;padding:16px;gap:14px}
+    .rscore .btn{width:100%}
+    .rsbig>b{font-size:3.2rem}
+    .rtrack{grid-auto-columns:86%;gap:12px}
+    .rcard{padding:22px 20px 18px}
+    .rbtn{width:44px;height:44px}
+  }
+  @media (prefers-reduced-motion:reduce){.rtrack{scroll-behavior:auto}.rcard,.rcard::before{transition:none}}
   /* Winterdienst */
   .winter{position:relative;border-radius:28px;overflow:hidden;color:#fff;padding:70px 56px;background:linear-gradient(100deg,rgba(6,40,54,.95) 30%,rgba(6,40,54,.4)),url(img/winterdienst.webp) center/cover}
   .winter h2{color:#fff;font-size:clamp(2.2rem,5vw,3.6rem);max-width:640px;margin:12px 0 14px}
@@ -377,7 +418,6 @@
     .ref.feat{grid-template-columns:1fr}
     .ref.feat .ph{min-height:0;aspect-ratio:16/9}
     .ref.feat .b{padding:28px}
-    .revs{grid-template-columns:1fr}
     footer .cols{grid-template-columns:1fr 1fr}
     .mapbox{min-height:260px}
   }
@@ -424,9 +464,6 @@
     .nav2 .btn{flex:1}
     .refs{grid-template-columns:1fr}
     .ref.feat .b,.ref .b{padding:22px}
-    .revlist{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:86%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;-webkit-overflow-scrolling:touch}
-    .rev{scroll-snap-align:start}
-    .score{padding:26px}
     .winter{padding:44px 24px}
     .ccards{grid-template-columns:1fr}
     footer{padding-bottom:110px}
@@ -462,7 +499,7 @@
 <div class="top">
   <div class="wrap">
     <span><a href="tel:+4921170040464"><b>0211 70040464</b></a> · Mo–So 08:00–18:00 Uhr</span>
-    <span class="hide-m"><span class="g" aria-hidden="true">★★★★★</span> 5 Sterne auf Google · 20 Bewertungen</span>
+    <span class="hide-m"><a class="gr" href="https://www.google.com/maps?cid=10825296130986244787" target="_blank" rel="noopener"><span class="g" aria-hidden="true">★★★★★</span> 5,0 auf Google · 51 Bewertungen</a> · <a class="igl" href="https://www.instagram.com/apgebaudeservice/" target="_blank" rel="noopener" aria-label="AP Gebäudeservice auf Instagram (öffnet in neuem Tab)"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></g></svg>Instagram</a></span>
     <span class="hide-m">Hoffeldstraße 104 · Halle 8 · 40235 Düsseldorf</span>
   </div>
 </div>
@@ -503,6 +540,7 @@
     <div class="mcta">
       <a href="#angebot" class="btn btn-aqua" data-close>Kostenloses Angebot</a>
       <a href="tel:+4921170040464" class="btn btn-ghost"><svg class="ico"><use href="#i-phone"/></svg>0211 70040464</a>
+      <div class="msoc"><a href="https://www.instagram.com/apgebaudeservice/" target="_blank" rel="noopener" aria-label="AP Gebäudeservice auf Instagram (öffnet in neuem Tab)"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></g></svg>Instagram</a></div>
       <p class="minfo">Mo–So 08:00–18:00 Uhr · Hoffeldstraße 104, 40235 Düsseldorf</p>
     </div>
   </div>
@@ -528,7 +566,7 @@
       <a href="tel:+4921170040464" class="btn btn-ghost"><svg class="ico"><use href="#i-phone"/></svg>0211 70040464</a>
       <span class="hours">Mo–So 08:00–18:00 Uhr</span>
     </div>
-    <div class="trust"><span class="st" aria-hidden="true">★★★★★</span><span><b>5 Sterne auf Google</b> · 20 Bewertungen</span></div>
+    <a class="trust" href="#bewertungen"><span class="st" aria-hidden="true">★★★★★</span><span><b>5,0 auf Google</b> · 51 Bewertungen</span></a>
     <div class="aud" aria-label="Für wen wir arbeiten">
       <a href="#leistungen" data-aud="hv"><b>Hausverwaltungen</b><span>Treppenhaus, Tiefgarage, Außenanlagen und Winterdienst – ein Ansprechpartner für Ihre Objekte.</span></a>
       <a href="#leistungen" data-aud="gw"><b>Gewerbe &amp; Büros</b><span>Unterhalts-, Glas- und Bodenreinigung, abgestimmt auf Ihre Arbeitszeiten.</span></a>
@@ -541,7 +579,7 @@
   <div class="wrap">
     <div><b>14</b><span>Leistungen aus einer Hand</span></div>
     <div><b>7 Tage</b><span>pro Woche erreichbar</span></div>
-    <div><b>5 ★</b><span>auf Google · 20 Bewertungen</span></div>
+    <div><b>5,0 ★</b><span>51 Google-Bewertungen</span></div>
     <div><b>Düsseldorf</b><span>&amp; Umgebung</span></div>
   </div>
 </div>
@@ -728,23 +766,23 @@
 
 <section id="bewertungen" style="padding-top:0" aria-labelledby="b-h">
   <div class="wrap">
-    <div class="head rv"><span class="eyebrow">Bewertungen</span><h2 id="b-h">Das sagen unsere Kunden.</h2></div>
-    <div class="revs">
-      <div class="score rv">
-        <span class="gl"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3z"/><path fill="#fff" opacity=".75" d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22z"/><path fill="#fff" opacity=".55" d="M6.4 14c-.2-.6-.3-1.3-.3-2s.1-1.4.3-2V7.4H3.1a10 10 0 0 0 0 9.2L6.4 14z"/><path fill="#fff" opacity=".9" d="M12 6c1.5 0 2.8.5 3.8 1.5l2.9-2.9A10 10 0 0 0 3.1 7.4L6.4 10C7.2 7.8 9.4 6 12 6z"/></svg>Google-Bewertungen</span>
-        <b>5 Sterne</b>
-        <div class="st" aria-label="5 von 5 Sternen">★★★★★</div>
-        <span>„Ausgezeichnet“ – basierend auf 20 Bewertungen</span>
-        <a class="btn btn-aqua" href="https://www.google.com/maps/search/?api=1&amp;query=AP+Geb%C3%A4udeservice+GmbH+Hoffeldstra%C3%9Fe+104+D%C3%BCsseldorf" target="_blank" rel="noopener">Auf Google ansehen</a>
-      </div>
-      <div class="revlist">
-        <figure class="rev rv"><div class="st" aria-label="5 Sterne">★★★★★</div><blockquote><p>„Top Gebäudeservice! Sehr kompetentes und engagiertes Team. Kann ich nur weiterempfehlen.“</p></blockquote><figcaption><small>Mark Depta · Google</small></figcaption></figure>
-        <figure class="rev rv"><div class="st" aria-label="5 Sterne">★★★★★</div><blockquote><p>„Sehr zu empfehlen. Hier wird Zuverlässigkeit und Pünktlichkeit noch groß geschrieben!“</p></blockquote><figcaption><small>Niklas Schlüter · Google</small></figcaption></figure>
-        <figure class="rev rv"><div class="st" aria-label="5 Sterne">★★★★★</div><blockquote><p>„Die Firma kann ich nur empfehlen. Die Arbeiter waren super nett und haben ihre Arbeit professionell gemacht und sauber hinterlassen.“</p></blockquote><figcaption><small>Dawid Sienkiewicz · Google</small></figcaption></figure>
-        <figure class="rev rv"><div class="st" aria-label="5 Sterne">★★★★★</div><blockquote><p>„Super schneller und einfacher Service. Preis Leistung wirklich überragend! Vielen Dank und gerne wieder!“</p></blockquote><figcaption><small>Paul · Google</small></figcaption></figure>
+    <div class="rhead rv">
+      <div class="head" style="margin-bottom:0"><span class="eyebrow">Bewertungen</span><h2 id="b-h">Das sagen unsere Kunden.</h2></div>
+      <div class="rscore">
+        <div class="rsbig"><b>5,0</b><span><span class="rst" aria-hidden="true">★★★★★</span><span class="rsg"><svg class="gg" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3z"/><path fill="#34A853" d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22z"/><path fill="#FBBC05" d="M6.4 14c-.2-.6-.3-1.3-.3-2s.1-1.4.3-2V7.4H3.1a10 10 0 0 0 0 9.2L6.4 14z"/><path fill="#EA4335" d="M12 6c1.5 0 2.8.5 3.8 1.5l2.9-2.9A10 10 0 0 0 3.1 7.4L6.4 10C7.2 7.8 9.4 6 12 6z"/></svg><strong>51 Google-Bewertungen</strong></span></span></div>
+        <a class="btn btn-ink" href="https://www.google.com/maps?cid=10825296130986244787" target="_blank" rel="noopener">Alle 51 Google-Bewertungen ansehen<svg class="ico" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
       </div>
     </div>
-    <p class="revnote">Auszug aus öffentlichen Google-Bewertungen, wie auf ap-gebaeudeservice.de eingebunden.</p>
+    <div class="rcar rv">
+      <div class="rtrack" id="rtrack" role="list" tabindex="0" aria-label="Kundenbewertungen – mit Pfeiltasten blättern">
+        <figure class="rcard" role="listitem" aria-label="Bewertung 1 von 12"><div class="rtop"><span class="rst" aria-label="5 von 5 Sternen">★★★★★</span><svg class="gg" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3z"/><path fill="#34A853" d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22z"/><path fill="#FBBC05" d="M6.4 14c-.2-.6-.3-1.3-.3-2s.1-1.4.3-2V7.4H3.1a10 10 0 0 0 0 9.2L6.4 14z"/><path fill="#EA4335" d="M12 6c1.5 0 2.8.5 3.8 1.5l2.9-2.9A10 10 0 0 0 3.1 7.4L6.4 10C7.2 7.8 9.4 6 12 6z"/></svg></div><blockquote class="rtxt"><p>Ich bin Objektbetreuer für eine Düsseldorfer Hausverwaltung und betreue hier knapp 1.500 Wohneinheiten.<br><br>Die AP Gebäudeservice haben wir nun in 10 MFH als Hausmeisterservice, aus diesen Häusern haben wir in den letzten Monaten mit Abstand die wenigsten Beschwerden.<br><br>Auch privat haben wir AP für Fassadenreinigungen etc bereits beauftragt. Hier kam immer zügig ein faires Angebot.<br><br>Die Qualität der Arbeit insgesamt ist eine Bestleistung.</p></blockquote><button type="button" class="rmore" hidden>Weiterlesen</button><figcaption><span class="av" aria-hidden="true">J</span><span><b>Julian Timmer</b><small>Google-Rezension</small></span></figcaption></figure><figure class="rcard" role="listitem" aria-label="Bewertung 2 von 12"><div class="rtop"><span class="rst" aria-label="5 von 5 Sternen">★★★★★</span><svg class="gg" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3z"/><path fill="#34A853" d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22z"/><path fill="#FBBC05" d="M6.4 14c-.2-.6-.3-1.3-.3-2s.1-1.4.3-2V7.4H3.1a10 10 0 0 0 0 9.2L6.4 14z"/><path fill="#EA4335" d="M12 6c1.5 0 2.8.5 3.8 1.5l2.9-2.9A10 10 0 0 0 3.1 7.4L6.4 10C7.2 7.8 9.4 6 12 6z"/></svg></div><blockquote class="rtxt"><p>Wir haben AP Gebäudeservice für die Gartenpflege und Treppenhausreinigung unseres Mehrfamilienhauses beauftragt und sind mehr als zufrieden. Unser Garten ist nach unseren Wünschen gemacht und unser Treppenhaus sauber. Das Team arbeitet sehr gründlich und aufmerksam (z.B. als eine Glühbirne im Treppenhaus ausfiel). Wir können AP nur weiterempfehlen.</p></blockquote><button type="button" class="rmore" hidden>Weiterlesen</button><figcaption><span class="av" aria-hidden="true">K</span><span><b>Kilian Eichler</b><small>Google-Rezension</small></span></figcaption></figure><figure class="rcard" role="listitem" aria-label="Bewertung 3 von 12"><div class="rtop"><span class="rst" aria-label="5 von 5 Sternen">★★★★★</span><svg class="gg" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3z"/><path fill="#34A853" d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22z"/><path fill="#FBBC05" d="M6.4 14c-.2-.6-.3-1.3-.3-2s.1-1.4.3-2V7.4H3.1a10 10 0 0 0 0 9.2L6.4 14z"/><path fill="#EA4335" d="M12 6c1.5 0 2.8.5 3.8 1.5l2.9-2.9A10 10 0 0 0 3.1 7.4L6.4 10C7.2 7.8 9.4 6 12 6z"/></svg></div><blockquote class="rtxt"><p>Bin wirklich positiv überrascht. Von der Anfrage bis zum abgeschlossen Auftrag alles sehr schnell und unkompliziert.  Preis Leistung mehr als fair! Die Außenfassade sowie meine Garagen, plus der gepflasterte Boden zu meinem Hinterhof, alles super gereinigt, alles professionell, und die Mitarbeiter sind mit Herz bei der Sache. Junges erfahrenes Team, weiterempfehlen ist das mindeste für diesen Service.</p></blockquote><button type="button" class="rmore" hidden>Weiterlesen</button><figcaption><span class="av" aria-hidden="true">S</span><span><b>Sergen Tayfur</b><small>Google-Rezension</small></span></figcaption></figure><figure class="rcard" role="listitem" aria-label="Bewertung 4 von 12"><div class="rtop"><span class="rst" aria-label="5 von 5 Sternen">★★★★★</span><svg class="gg" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3z"/><path fill="#34A853" d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22z"/><path fill="#FBBC05" d="M6.4 14c-.2-.6-.3-1.3-.3-2s.1-1.4.3-2V7.4H3.1a10 10 0 0 0 0 9.2L6.4 14z"/><path fill="#EA4335" d="M12 6c1.5 0 2.8.5 3.8 1.5l2.9-2.9A10 10 0 0 0 3.1 7.4L6.4 10C7.2 7.8 9.4 6 12 6z"/></svg></div><blockquote class="rtxt"><p>Das Team von AP Gebäudeservice arbeitet seit langer Zeit bei uns und ich bin wirklich jedes Mal sehr zufrieden.<br>Sie sind immer pünktlich, zuverlässig und die Reinigung ist jedes Mal top.<br>Sehr freundliche Mitarbeiter und ein professioneller Service – absolut empfehlenswert!</p></blockquote><button type="button" class="rmore" hidden>Weiterlesen</button><figcaption><span class="av" aria-hidden="true">M</span><span><b>Mahsa Moghadam</b><small>Google-Rezension</small></span></figcaption></figure><figure class="rcard" role="listitem" aria-label="Bewertung 5 von 12"><div class="rtop"><span class="rst" aria-label="5 von 5 Sternen">★★★★★</span><svg class="gg" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3z"/><path fill="#34A853" d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22z"/><path fill="#FBBC05" d="M6.4 14c-.2-.6-.3-1.3-.3-2s.1-1.4.3-2V7.4H3.1a10 10 0 0 0 0 9.2L6.4 14z"/><path fill="#EA4335" d="M12 6c1.5 0 2.8.5 3.8 1.5l2.9-2.9A10 10 0 0 0 3.1 7.4L6.4 10C7.2 7.8 9.4 6 12 6z"/></svg></div><blockquote class="rtxt"><p>Die AP Gebäudeservice GmbH überzeugt mit professioneller Arbeit, Zuverlässigkeit und einem freundlichen Team. Die für eine Wohnungsauflösung durchgeführte Entrümpelung lief von A-Z einwandfrei und der Service ist flexibel sowie kundenorientiert. Absolut empfehlenswert!</p></blockquote><button type="button" class="rmore" hidden>Weiterlesen</button><figcaption><span class="av" aria-hidden="true">M</span><span><b>Marco Alexander Göth</b><small>Google-Rezension</small></span></figcaption></figure><figure class="rcard" role="listitem" aria-label="Bewertung 6 von 12"><div class="rtop"><span class="rst" aria-label="5 von 5 Sternen">★★★★★</span><svg class="gg" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3z"/><path fill="#34A853" d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22z"/><path fill="#FBBC05" d="M6.4 14c-.2-.6-.3-1.3-.3-2s.1-1.4.3-2V7.4H3.1a10 10 0 0 0 0 9.2L6.4 14z"/><path fill="#EA4335" d="M12 6c1.5 0 2.8.5 3.8 1.5l2.9-2.9A10 10 0 0 0 3.1 7.4L6.4 10C7.2 7.8 9.4 6 12 6z"/></svg></div><blockquote class="rtxt"><p>Zügige und zuverlässige Auftragsbearbeitung. In kürzester Zeit haben wir ein Angebot erhalten. Dieses wurde wie besprochen und unkompliziert ausgeführt. Die Korrespondenz mit Herrn Pönsgen war einwandfrei und die Erreichbarkeit immer gegeben. Sehr empfehlenswert.</p></blockquote><button type="button" class="rmore" hidden>Weiterlesen</button><figcaption><span class="av" aria-hidden="true">L</span><span><b>Leon Sharif</b><small>Google-Rezension</small></span></figcaption></figure><figure class="rcard" role="listitem" aria-label="Bewertung 7 von 12"><div class="rtop"><span class="rst" aria-label="5 von 5 Sternen">★★★★★</span><svg class="gg" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3z"/><path fill="#34A853" d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22z"/><path fill="#FBBC05" d="M6.4 14c-.2-.6-.3-1.3-.3-2s.1-1.4.3-2V7.4H3.1a10 10 0 0 0 0 9.2L6.4 14z"/><path fill="#EA4335" d="M12 6c1.5 0 2.8.5 3.8 1.5l2.9-2.9A10 10 0 0 0 3.1 7.4L6.4 10C7.2 7.8 9.4 6 12 6z"/></svg></div><blockquote class="rtxt"><p>Junges Team in einem jungen Start-Up.<br>Ihr seid im Herzen von Düsseldorf und macht Eure Arbeit mit viel Herz ❤️<br>Kompliment, dass ihr den Winterdienst so zuverlässig erledigt habt, was bei den Wetterkapriolen wirklich beachtlich ist.<br>Ich empfehle Euch bei jeder Gelegenheit, weil ihr es wert seid.<br>5 Sterne für den neuen Stern 🤗</p></blockquote><button type="button" class="rmore" hidden>Weiterlesen</button><figcaption><span class="av" aria-hidden="true">A</span><span><b>Ansgar Eichler</b><small>Google-Rezension</small></span></figcaption></figure><figure class="rcard" role="listitem" aria-label="Bewertung 8 von 12"><div class="rtop"><span class="rst" aria-label="5 von 5 Sternen">★★★★★</span><svg class="gg" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3z"/><path fill="#34A853" d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22z"/><path fill="#FBBC05" d="M6.4 14c-.2-.6-.3-1.3-.3-2s.1-1.4.3-2V7.4H3.1a10 10 0 0 0 0 9.2L6.4 14z"/><path fill="#EA4335" d="M12 6c1.5 0 2.8.5 3.8 1.5l2.9-2.9A10 10 0 0 0 3.1 7.4L6.4 10C7.2 7.8 9.4 6 12 6z"/></svg></div><blockquote class="rtxt"><p>Ich bin sehr zufrieden mit der Leistung des Unternehmens. Wir haben zwei verschiedene Projekte mit der Firma AP Gebäudeservice realisiert. Die Zusammenarbeit war dabei von Kooperation, Kompetenz und sehr guter Qualität geprägt.<br>Eine gute Beratung war stets Teil der Arbeit und wir waren dankbar mit einem so gut aufgestellten, kompetenten und freundlichen Team zusammenarbeiten zu dürfen.<br><br>Sehr gerne empfehle ich die Firma AP Gebäudeservice, wenn sie umfangreiche und auch komplexe Reinigungsarbeiten brauchen.</p></blockquote><button type="button" class="rmore" hidden>Weiterlesen</button><figcaption><span class="av" aria-hidden="true">D</span><span><b>Daniel</b><small>Google-Rezension</small></span></figcaption></figure><figure class="rcard" role="listitem" aria-label="Bewertung 9 von 12"><div class="rtop"><span class="rst" aria-label="5 von 5 Sternen">★★★★★</span><svg class="gg" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3z"/><path fill="#34A853" d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22z"/><path fill="#FBBC05" d="M6.4 14c-.2-.6-.3-1.3-.3-2s.1-1.4.3-2V7.4H3.1a10 10 0 0 0 0 9.2L6.4 14z"/><path fill="#EA4335" d="M12 6c1.5 0 2.8.5 3.8 1.5l2.9-2.9A10 10 0 0 0 3.1 7.4L6.4 10C7.2 7.8 9.4 6 12 6z"/></svg></div><blockquote class="rtxt"><p>Wir sind mit AP Gebäudeservice sehr zufrieden. Schnelle Terminvereinbarung, faire Absprachen und saubere Arbeit. Gerne wieder!</p></blockquote><button type="button" class="rmore" hidden>Weiterlesen</button><figcaption><span class="av" aria-hidden="true">M</span><span><b>Michael Hermann Busch</b><small>Google-Rezension</small></span></figcaption></figure><figure class="rcard" role="listitem" aria-label="Bewertung 10 von 12"><div class="rtop"><span class="rst" aria-label="5 von 5 Sternen">★★★★★</span><svg class="gg" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3z"/><path fill="#34A853" d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22z"/><path fill="#FBBC05" d="M6.4 14c-.2-.6-.3-1.3-.3-2s.1-1.4.3-2V7.4H3.1a10 10 0 0 0 0 9.2L6.4 14z"/><path fill="#EA4335" d="M12 6c1.5 0 2.8.5 3.8 1.5l2.9-2.9A10 10 0 0 0 3.1 7.4L6.4 10C7.2 7.8 9.4 6 12 6z"/></svg></div><blockquote class="rtxt"><p>Wie immer ein sehr guter Service, nette Mitarbeiter,und saubere Arbeit.Auch für spontane Sachen ist verlass auf AP. Gibt nichts besseres in düsseldorf und Umgebung</p></blockquote><button type="button" class="rmore" hidden>Weiterlesen</button><figcaption><span class="av" aria-hidden="true">P</span><span><b>Pascal Hermens</b><small>Google-Rezension</small></span></figcaption></figure><figure class="rcard" role="listitem" aria-label="Bewertung 11 von 12"><div class="rtop"><span class="rst" aria-label="5 von 5 Sternen">★★★★★</span><svg class="gg" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3z"/><path fill="#34A853" d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22z"/><path fill="#FBBC05" d="M6.4 14c-.2-.6-.3-1.3-.3-2s.1-1.4.3-2V7.4H3.1a10 10 0 0 0 0 9.2L6.4 14z"/><path fill="#EA4335" d="M12 6c1.5 0 2.8.5 3.8 1.5l2.9-2.9A10 10 0 0 0 3.1 7.4L6.4 10C7.2 7.8 9.4 6 12 6z"/></svg></div><blockquote class="rtxt"><p>Ich habe die AP Gebäudeservicereinigung von einem Freund empfohlen bekommen und bin total begeistert! Ein junges, motiviertes Team, das flott, zuverlässig und gründlich arbeitet. Dazu noch unglaublich freundlich – besser geht es nicht. Ich kann dieses Team wirklich wärmstens weiterempfehlen!</p></blockquote><button type="button" class="rmore" hidden>Weiterlesen</button><figcaption><span class="av" aria-hidden="true">E</span><span><b>Elli Weber</b><small>Google-Rezension</small></span></figcaption></figure><figure class="rcard" role="listitem" aria-label="Bewertung 12 von 12"><div class="rtop"><span class="rst" aria-label="5 von 5 Sternen">★★★★★</span><svg class="gg" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3z"/><path fill="#34A853" d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22z"/><path fill="#FBBC05" d="M6.4 14c-.2-.6-.3-1.3-.3-2s.1-1.4.3-2V7.4H3.1a10 10 0 0 0 0 9.2L6.4 14z"/><path fill="#EA4335" d="M12 6c1.5 0 2.8.5 3.8 1.5l2.9-2.9A10 10 0 0 0 3.1 7.4L6.4 10C7.2 7.8 9.4 6 12 6z"/></svg></div><blockquote class="rtxt"><p>Top Service und sehr freundliche Mitarbeiter. Egal ob Reinigung, Hausmeisterarbeiten oder Pflegearbeiten – alles wurde ordentlich und zuverlässig erledigt.</p></blockquote><button type="button" class="rmore" hidden>Weiterlesen</button><figcaption><span class="av" aria-hidden="true">I</span><span><b>Ivan</b><small>Google-Rezension</small></span></figcaption></figure>
+      </div>
+      <div class="rctl">
+        <div class="rprog" aria-hidden="true"><i id="rprog"></i></div>
+        <div class="rbtns"><button type="button" class="rbtn" id="rprev" aria-label="Vorherige Bewertungen">←</button><button type="button" class="rbtn" id="rnext" aria-label="Nächste Bewertungen">→</button></div>
+      </div>
+    </div>
+    <p class="revnote">Durchschnitt 5,0 von 5 Sternen bei 51 Google-Bewertungen · Auszug echter Rezensionen aus dem Google-Unternehmensprofil, ungekürzt übernommen · Stand: Dezember 2026</p>
   </div>
 </section>
 
@@ -792,7 +830,7 @@
 <footer>
   <div class="wrap">
     <div class="cols">
-      <div><a href="#top" class="brand" aria-label="AP Gebäudeservice – zum Seitenanfang"><svg class="aplogo" viewBox="0 0 700 668" aria-hidden="true"><use href="#aplogo"/></svg><span>AP Gebäudeservice<small>Düsseldorf</small></span></a><p style="margin-top:12px">Ihr Full-Service-Gebäudedienstleister in Düsseldorf – von der Glasreinigung über Grünpflege bis zum Winterdienst.</p><p style="margin-top:10px">Instagram: @apgebaudeservice</p></div>
+      <div><a href="#top" class="brand" aria-label="AP Gebäudeservice – zum Seitenanfang"><svg class="aplogo" viewBox="0 0 700 668" aria-hidden="true"><use href="#aplogo"/></svg><span>AP Gebäudeservice<small>Düsseldorf</small></span></a><p style="margin-top:12px">Ihr Full-Service-Gebäudedienstleister in Düsseldorf – von der Glasreinigung über Grünpflege bis zum Winterdienst.</p><div class="fsoc"><a href="https://www.instagram.com/apgebaudeservice/" target="_blank" rel="noopener" aria-label="AP Gebäudeservice auf Instagram (öffnet in neuem Tab)"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></g></svg>@apgebaudeservice</a><a href="https://www.google.com/maps?cid=10825296130986244787" target="_blank" rel="noopener" aria-label="Google-Bewertungen von AP Gebäudeservice (öffnet in neuem Tab)"><span aria-hidden="true" style="color:#f5b301">★</span> 5,0 · Google</a></div></div>
       <div><h4>Leistungen</h4><ul><li><a href="#leistungen">Glasreinigung</a></li><li><a href="#leistungen">Unterhaltsreinigung</a></li><li><a href="#leistungen">Gebäudereinigung</a></li><li><a href="#leistungen">Treppenhausreinigung</a></li><li><a href="#leistungen">Fassadenreinigung</a></li><li><a href="#leistungen">Baureinigung</a></li><li><a href="#leistungen">Tiefgaragenreinigung</a></li><li><a href="#leistungen">Parkplatzreinigung</a></li><li><a href="#leistungen">Winterdienst</a></li><li><a href="#leistungen">Bodenbelagsreinigung</a></li><li><a href="#leistungen">Hausmeisterservice</a></li><li><a href="#leistungen">Entrümpelung</a></li><li><a href="#leistungen">Graffitientfernung</a></li><li><a href="#leistungen">Grünpflege</a></li></ul></div>
       <div><h4>Kontakt</h4><p>AP Gebäudeservice GmbH<br>Hoffeldstraße 104 (Halle 8)<br>40235 Düsseldorf<br><a href="tel:+4921170040464">0211 70040464</a><br><a href="mailto:info@ap-gebaeudeservice.de">info@ap-gebaeudeservice.de</a><br>Mo–So 08:00–18:00 Uhr</p></div>
     </div>
@@ -947,6 +985,19 @@
   if(!RM){for(var j=0;j<26;j++){var f=document.createElement('span');f.className='flake';f.setAttribute('aria-hidden','true');f.textContent='❄';
     f.style.left=(Math.random()*100)+'%';f.style.fontSize=(8+Math.random()*12)+'px';f.style.animationDuration=(6+Math.random()*8)+'s';f.style.animationDelay=(-Math.random()*10)+'s';f.style.opacity=.3+Math.random()*.6;w.appendChild(f);}
     if('IntersectionObserver' in window){new IntersectionObserver(function(en){w.classList.toggle('live',en[0].isIntersecting)}).observe(w)}else w.classList.add('live');}
+
+  // Bewertungs-Slider
+  (function(){var tr=document.getElementById('rtrack');if(!tr)return;var pv=document.getElementById('rprev'),nx=document.getElementById('rnext'),pg=document.getElementById('rprog');
+    function step(){var c=tr.querySelector('.rcard');return c?c.getBoundingClientRect().width+parseFloat(getComputedStyle(tr).columnGap||20):300}
+    function upd(){var max=tr.scrollWidth-tr.clientWidth;var p=max>0?tr.scrollLeft/max:0;var w=Math.max(12,tr.clientWidth/tr.scrollWidth*100);pg.style.width=w+'%';pg.style.transform='translateX('+(p*(100-w)/w*100)+'%)';pv.disabled=tr.scrollLeft<=4;nx.disabled=tr.scrollLeft>=max-4}
+    pv.addEventListener('click',function(){tr.scrollBy({left:-step(),behavior:RM?'auto':'smooth'})});
+    nx.addEventListener('click',function(){tr.scrollBy({left:step(),behavior:RM?'auto':'smooth'})});
+    tr.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){e.preventDefault();nx.click()}if(e.key==='ArrowLeft'){e.preventDefault();pv.click()}});
+    tr.addEventListener('scroll',upd,{passive:true});addEventListener('resize',function(){mark();upd()});
+    function mark(){tr.querySelectorAll('.rcard').forEach(function(c){var p=c.querySelector('.rtxt p'),b=c.querySelector('.rmore');if(c.classList.contains('open'))return;b.hidden=!(p.scrollHeight>p.clientHeight+2)})}
+    tr.querySelectorAll('.rmore').forEach(function(b){b.addEventListener('click',function(){var c=b.closest('.rcard');var o=c.classList.toggle('open');b.textContent=o?'Weniger anzeigen':'Weiterlesen';b.setAttribute('aria-expanded',o?'true':'false')})});
+    if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){mark();upd()});mark();upd();
+  })();
 
   // Einblenden
   var els=document.querySelectorAll('.rv');
