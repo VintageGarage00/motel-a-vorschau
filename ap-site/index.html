@@ -403,6 +403,68 @@
   @keyframes apspin{from{transform:rotateY(0)}to{transform:rotateY(360deg)}}
   @media (hover:hover){.brand .aplogo{transition:transform .5s ease}.brand:not(.spin):hover .aplogo{transform:rotateY(-18deg)}}
 
+  /* WhatsApp + Kundenberater */
+  .fabs{position:fixed;right:22px;bottom:calc(22px + env(safe-area-inset-bottom));z-index:45;display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+  .fab{position:relative;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;border:0;cursor:pointer;box-shadow:0 14px 30px -12px rgba(13,16,20,.55);transition:transform .25s var(--ease),box-shadow .25s;animation:fabIn .7s var(--ease) both}
+  .fab:hover{transform:translateY(-3px)}
+  .fab svg{width:30px;height:30px}
+  .fab-wa{background:#25D366;color:#fff;animation-delay:.9s}
+  .fab-wa::after{content:"";position:absolute;inset:0;border-radius:50%;animation:waPulse 2.4s ease-out 1.8s 3}
+  @keyframes waPulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.55)}70%{box-shadow:0 0 0 18px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+  .fab-chat{width:54px;height:54px;background:var(--ink);color:#fff;animation-delay:1.1s;box-shadow:0 14px 30px -12px rgba(13,16,20,.6),inset 0 0 0 1.5px rgba(91,214,239,.45)}
+  .fab-chat svg{width:24px;height:24px;color:var(--aqua2)}
+  .fab-chat[aria-expanded=true]{background:var(--deep)}
+  @keyframes fabIn{from{opacity:0;transform:translateY(16px) scale(.9)}to{opacity:1;transform:none}}
+  .fab-tip{position:absolute;right:calc(100% + 12px);top:50%;transform:translate(6px,-50%);background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:999px;font-size:.82rem;font-weight:700;padding:7px 13px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;box-shadow:0 10px 24px -14px rgba(13,16,20,.4)}
+  @media (hover:hover){.fab:hover .fab-tip,.fab:focus-visible .fab-tip{opacity:1;transform:translate(0,-50%)}}
+  .cb{position:fixed;right:22px;bottom:calc(160px + env(safe-area-inset-bottom));z-index:55;width:min(400px,calc(100vw - 32px));height:min(600px,calc(100dvh - 260px));background:#fff;border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:0 40px 80px -30px rgba(13,16,20,.55);display:flex;flex-direction:column;transform-origin:bottom right;animation:cbIn .3s var(--ease)}
+  .cb[hidden]{display:none}
+  @keyframes cbIn{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}
+  .cb-h{display:flex;align-items:center;gap:12px;padding:14px 14px 14px 16px;background:var(--ink);color:#fff}
+  .cb-av{width:44px;height:44px;border-radius:12px;background:#fff;display:grid;place-items:center;flex:none;color:var(--ink)}
+  .cb-av svg{width:34px;height:34px}
+  .cb-h div{flex:1;min-width:0}
+  .cb-h b{display:block;font-size:1rem;color:#fff}
+  .cb-h small{display:flex;align-items:center;gap:6px;color:#9aa3ae;font-size:.76rem}
+  .cb-dot{width:7px;height:7px;border-radius:50%;background:#25D366;display:inline-block}
+  .cb-x{width:42px;height:42px;border-radius:12px;border:1.5px solid rgba(255,255,255,.2);background:transparent;color:#fff;cursor:pointer;display:grid;place-items:center;flex:none}
+  .cb-x:hover{border-color:#fff}
+  .cb-log{flex:1;overflow-y:auto;padding:18px 14px;display:flex;flex-direction:column;gap:10px;background:var(--bg2);overscroll-behavior:contain}
+  .cb-m{max-width:88%;padding:11px 14px;font-size:.93rem;line-height:1.55;border-radius:16px;animation:mIn .25s var(--ease)}
+  @keyframes mIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .cb-m.b{background:#fff;border:1px solid var(--line);border-bottom-left-radius:6px;align-self:flex-start;color:var(--ink)}
+  .cb-m.u{background:var(--ink);color:#fff;border-bottom-right-radius:6px;align-self:flex-end}
+  .cb-m a{color:var(--deep);font-weight:700;text-decoration:underline;text-underline-offset:2px}
+  .cb-m ul{margin:6px 0 2px 18px}
+  .cb-m .sum{display:grid;gap:4px;margin:10px 0;padding:12px;border-radius:12px;background:#e9f9fd;font-size:.88rem}
+  .cb-m .wa-send{display:inline-flex;align-items:center;gap:8px;margin-top:8px;background:#25D366;color:#fff;padding:11px 16px;border-radius:999px;text-decoration:none;font-weight:700}
+  .cb-m .wa-send svg{width:18px;height:18px}
+  .cb-m .alt{display:block;margin-top:10px;color:var(--muted);font-size:.8rem}
+  .cb-typing{align-self:flex-start;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px;display:flex;gap:4px}
+  .cb-typing i{width:6px;height:6px;border-radius:50%;background:#9aa3ae;animation:dot 1s infinite}
+  .cb-typing i:nth-child(2){animation-delay:.15s}.cb-typing i:nth-child(3){animation-delay:.3s}
+  @keyframes dot{0%,80%,100%{opacity:.3}40%{opacity:1}}
+  .cb-qs{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px;border-top:1px solid var(--line);background:#fff;max-height:40%;overflow-y:auto}
+  .cb-qs:empty{display:none}
+  .cb-qs button{border:1.5px solid var(--line);background:#fff;color:var(--ink);padding:8px 13px;border-radius:999px;font-weight:600;font-size:.84rem;cursor:pointer;min-height:38px;transition:.2s}
+  .cb-qs button:hover{border-color:var(--aqua);background:#e9f9fd}
+  .cb-f{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--line);background:#fff}
+  .cb-f input{flex:1;min-width:0;border:1.5px solid var(--line);border-radius:999px;padding:11px 16px;font:16px Inter,sans-serif;color:var(--ink);background:var(--bg2)}
+  .cb-f input:focus{outline:none;border-color:var(--aqua);background:#fff;box-shadow:0 0 0 3px rgba(20,184,217,.15)}
+  .cb-f button{width:46px;height:46px;border-radius:50%;border:0;background:var(--ink);color:#fff;cursor:pointer;display:grid;place-items:center;flex:none}
+  .cb-foot{padding:0 12px calc(12px + env(safe-area-inset-bottom));background:#fff}
+  .cb-wa{display:flex;align-items:center;justify-content:center;gap:9px;min-height:46px;border-radius:999px;background:#25D366;color:#fff;font-weight:700;font-size:.92rem}
+  .cb-wa svg{width:20px;height:20px}
+  .cb-wa:hover{background:#1fbd5a}
+  @media (max-width:640px){
+    .fabs{right:14px;bottom:calc(74px + env(safe-area-inset-bottom));gap:10px}
+    .fab{width:54px;height:54px}.fab svg{width:28px;height:28px}
+    .fab-chat{width:48px;height:48px}.fab-chat svg{width:22px;height:22px}
+    .cb{inset:0;width:auto;height:auto;border:0;border-radius:0;z-index:70;animation:cbUp .3s var(--ease)}
+    @keyframes cbUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+    body.cb-open .fabs,body.cb-open .mobilebar{visibility:hidden}
+  }
+  @media (prefers-reduced-motion:reduce){.fab,.fab-wa::after,.cb,.cb-m,.cb-typing i{animation:none}}
   @media (max-width:1180px){
     .navphone{display:none}
   }
@@ -1006,5 +1068,130 @@
     els.forEach(function(e){io.observe(e)});}
 })();
 </script>
+<div class="fabs" id="fabs">
+  <button class="fab fab-chat" type="button" id="cb-btn" aria-expanded="false" aria-controls="cb" aria-label="Digitalen Kundenberater öffnen"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.7A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01" stroke-width="2.6"/></svg><span class="fab-tip">Fragen? Kundenberater</span></button>
+  <a class="fab fab-wa" id="wa-btn" href="https://wa.me/4917622017666?text=Hallo%20AP%20Geb%C3%A4udeservice%2C%20ich%20interessiere%20mich%20f%C3%BCr%20Ihre%20Dienstleistungen%20und%20w%C3%BCrde%20gerne%20ein%20unverbindliches%20Angebot%20erhalten.%20K%C3%B6nnen%20Sie%20mich%20bitte%20kontaktieren%3F" target="_blank" rel="noopener" aria-label="AP Gebäudeservice per WhatsApp kontaktieren (öffnet WhatsApp)"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16.04 3C8.86 3 3.03 8.82 3.03 16c0 2.29.6 4.53 1.74 6.5L3 29l6.68-1.75A12.95 12.95 0 0 0 16.04 29C23.2 29 29 23.18 29 16S23.2 3 16.04 3zm0 23.8c-1.95 0-3.86-.52-5.53-1.51l-.4-.24-3.96 1.04 1.06-3.86-.26-.4A10.76 10.76 0 0 1 5.24 16c0-5.950 4.85-10.8 10.8-10.8 5.94 0 10.77 4.85 10.77 10.8 0 5.96-4.84 10.8-10.77 10.8zm5.92-8.090c-.32-.16-1.92-.95-2.220-1.060-.3-.11-.51-.16-.73.16-.21.32-.84 1.06-1.03 1.27-.19.22-.38.24-.7.08-.32-.16-1.37-.5-2.6-1.6-.96-.86-1.61-1.92-1.8-2.24-.19-.32-.02-.5.14-.66.15-.14.32-.38.48-.57.16-.19.21-.32.32-.54.11-.21.05-.4-.03-.56-.08-.16-.73-1.75-1-2.4-.26-.63-.53-.54-.73-.55h-.62c-.21 0-.56.08-.86.4-.3.32-1.13 1.1-1.13 2.69s1.16 3.12 1.32 3.34c.16.21 2.28 3.48 5.52 4.88.77.33 1.37.53 1.84.68.77.25 1.48.21 2.03.13.62-.09 1.92-.78 2.19-1.54.27-.76.27-1.410.19-1.54-.08-.13-.29-.21-.62-.37z"/></svg><span class="fab-tip">WhatsApp</span></a>
+</div>
+<div class="cb" id="cb" role="dialog" aria-labelledby="cb-t" hidden>
+  <header class="cb-h">
+    <span class="cb-av" aria-hidden="true"><svg viewBox="0 0 700 668"><use href="#aplogo"/></svg></span>
+    <div><b id="cb-t">AP Kundenberater</b><small><i class="cb-dot"></i>Automatisch · keine Datenspeicherung</small></div>
+    <button type="button" class="cb-x" id="cb-x" aria-label="Chat schließen"><svg class="ico" viewBox="0 0 24 24"><use href="#i-x"/></svg></button>
+  </header>
+  <div class="cb-log" id="cb-log" aria-live="polite"></div>
+  <div class="cb-qs" id="cb-qs"></div>
+  <form class="cb-f" id="cb-f" autocomplete="off"><label class="sr" for="cb-i">Nachricht eingeben</label><input id="cb-i" placeholder="Frage oder Antwort eingeben …" enterkeyhint="send"><button type="submit" aria-label="Senden"><svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
+  <div class="cb-foot"><a class="cb-wa" id="cb-wa" href="https://wa.me/4917622017666?text=Hallo%20AP%20Geb%C3%A4udeservice%2C%20ich%20interessiere%20mich%20f%C3%BCr%20Ihre%20Dienstleistungen%20und%20w%C3%BCrde%20gerne%20ein%20unverbindliches%20Angebot%20erhalten.%20K%C3%B6nnen%20Sie%20mich%20bitte%20kontaktieren%3F" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16.04 3C8.86 3 3.03 8.82 3.03 16c0 2.29.6 4.53 1.74 6.5L3 29l6.68-1.75A12.95 12.95 0 0 0 16.04 29C23.2 29 29 23.18 29 16S23.2 3 16.04 3zm0 23.8c-1.95 0-3.86-.52-5.53-1.51l-.4-.24-3.96 1.04 1.06-3.86-.26-.4A10.76 10.76 0 0 1 5.24 16c0-5.950 4.85-10.8 10.8-10.8 5.94 0 10.77 4.85 10.77 10.8 0 5.96-4.84 10.8-10.77 10.8zm5.92-8.090c-.32-.16-1.92-.95-2.220-1.060-.3-.11-.51-.16-.73.16-.21.32-.84 1.06-1.03 1.27-.19.22-.38.24-.7.08-.32-.16-1.37-.5-2.6-1.6-.96-.86-1.61-1.92-1.8-2.24-.19-.32-.02-.5.14-.66.15-.14.32-.38.48-.57.16-.19.21-.32.32-.54.11-.21.05-.4-.03-.56-.08-.16-.73-1.75-1-2.4-.26-.63-.53-.54-.73-.55h-.62c-.21 0-.56.08-.86.4-.3.32-1.13 1.1-1.13 2.69s1.16 3.12 1.32 3.34c.16.21 2.28 3.48 5.52 4.88.77.33 1.37.53 1.84.68.77.25 1.48.21 2.03.13.62-.09 1.92-.78 2.19-1.54.27-.76.27-1.410.19-1.54-.08-.13-.29-.21-.62-.37z"/></svg>Über WhatsApp kontaktieren</a></div>
+</div>
+<script>
+/* AP Kundenberater – regelbasiert, keine KI, keine Speicherung. Angaben bleiben nur im geöffneten Fenster. */
+(function(){
+  var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var WA_NUM='4917622017666';
+  var WA_DEF='Hallo AP Gebäudeservice, ich interessiere mich für Ihre Dienstleistungen und würde gerne ein unverbindliches Angebot erhalten. Können Sie mich bitte kontaktieren?';
+  function waLink(t){return 'https://wa.me/'+WA_NUM+'?text='+encodeURIComponent(t||WA_DEF)}
+  var WAI=document.querySelector('#wa-btn svg').outerHTML;
+  var cb=document.getElementById('cb'),log=document.getElementById('cb-log'),qs=document.getElementById('cb-qs'),inp=document.getElementById('cb-i'),btn=document.getElementById('cb-btn'),footWa=document.getElementById('cb-wa');
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  var TEL='<a href="tel:+4921170040464">0211 70040464</a>';
+  // Leistungen laut ap-gebaeudeservice.de
+  var S={
+    'Gebäudereinigung':'ganzheitliche Reinigung Ihrer Immobilie – innen wie außen.',
+    'Glasreinigung':'streifenfreie Fenster, Glasfassaden und Wintergärten – auch in großer Höhe.',
+    'Fassadenreinigung':'Glas- und Steinfassaden wieder wie neu.',
+    'Unterhaltsreinigung':'regelmäßige Reinigung von Büros, Praxen und Gemeinschaftsflächen – auch als Büroreinigung.',
+    'Treppenhausreinigung':'gepflegte Eingänge und Treppenhäuser für Mieter und Eigentümer.',
+    'Baureinigung':'baubegleitende Reinigung und Bauendreinigung.',
+    'Tiefgaragenreinigung':'Fahrbahnen, Stellplätze und Auffahrten gründlich gereinigt.',
+    'Parkplatzreinigung':'saubere Stellflächen für Kunden und Mitarbeiter.',
+    'Winterdienst':'Schneeräumung und Streudienst für Wohnanlagen, Gewerbeobjekte und Parkflächen.',
+    'Bodenbelagsreinigung':'Parkett, Fliesen, Teppich und Naturstein – gründlich und materialgerecht.',
+    'Hausmeisterservice':'Rundum-Betreuung Ihrer Immobilie aus einer Hand.',
+    'Entrümpelung':'Wohnungs-, Keller- und Büroauflösungen.',
+    'Graffitientfernung':'schonende und gründliche Entfernung von Fassaden und Flächen.',
+    'Grünpflege':'Pflege von Gärten und Außenanlagen rund ums Objekt.'
+  };
+  var MENU=['Leistungen','Passenden Service finden','Angebot anfragen','Preise','Einsatzgebiet','Erreichbarkeit','Bewertungen'];
+  var LEIST=['Unterhalts-/Büroreinigung','Glas- & Fensterreinigung','Treppenhausreinigung','Grundreinigung','Hausmeisterservice','Grünpflege / Garten','Winterdienst','Baureinigung','Etwas anderes'];
+  var OBJ=['Büro','Mehrfamilienhaus','Gewerbeobjekt','Privatobjekt','Praxis / Einrichtung','Baustelle'];
+  var st={flow:0,d:{}};
+
+  function say(html,who){var d=document.createElement('div');d.className='cb-m '+(who||'b');d.innerHTML=html;log.appendChild(d);log.scrollTop=log.scrollHeight}
+  function chips(c){qs.innerHTML=(c||[]).map(function(x){return '<button type="button">'+esc(x)+'</button>'}).join('')}
+  function bot(html,c){qs.innerHTML='';if(RM){say(html);chips(c);return}
+    var t=document.createElement('div');t.className='cb-typing';t.innerHTML='<i></i><i></i><i></i>';log.appendChild(t);log.scrollTop=log.scrollHeight;
+    setTimeout(function(){t.remove();say(html);chips(c)},450)}
+  function waBtn(t,l){return '<a class="wa-send" href="'+waLink(t)+'" target="_blank" rel="noopener">'+WAI+(l||'Per WhatsApp fragen')+'</a>'}
+  function svc(name,extra){return '<b>'+name+'</b>: '+S[name].charAt(0).toUpperCase()+S[name].slice(1)+(extra||'')}
+
+  var FINDER={
+    'Hausverwaltung / Mehrfamilienhaus':['Treppenhausreinigung','Hausmeisterservice','Tiefgaragenreinigung','Grünpflege','Winterdienst','Glasreinigung'],
+    'Büro / Gewerbe':['Unterhaltsreinigung','Glasreinigung','Bodenbelagsreinigung','Fassadenreinigung','Parkplatzreinigung','Winterdienst'],
+    'Baustelle / Neubau':['Baureinigung','Glasreinigung','Bodenbelagsreinigung'],
+    'Privathaushalt':['Glasreinigung','Entrümpelung','Grünpflege','Winterdienst','Bodenbelagsreinigung']
+  };
+  var I=[
+    {k:/abbrech|neu starten|von vorne/,f:function(){st={flow:0,d:{}};footWa.href=waLink();bot('Alles klar, ich habe die Angaben verworfen. Wobei kann ich sonst helfen?',MENU)}},
+    {k:/angebot|anfrage|beauftrag|auftrag/,f:startFlow},
+    {k:/passend|finden|was brauche|beratung|berat|empfehl/,f:function(){bot('Gern helfe ich Ihnen, den passenden Service zu finden. <b>Um welches Objekt geht es?</b>',Object.keys(FINDER))}},
+    {k:/^(hausverwaltung \/ mehrfamilienhaus|büro \/ gewerbe|baustelle \/ neubau|privathaushalt)$/,f:function(q,raw){var l=FINDER[raw];bot('Für Ihr Objekt passen typischerweise:<ul>'+l.map(function(n){return '<li>'+svc(n)+'</li>'}).join('')+'</ul>Soll ich direkt ein unverbindliches Angebot für Sie aufnehmen?',['Angebot anfragen','Leistungen','Andere Frage'])}},
+    {k:/preis|kost|teuer|euro|€|budget|günstig|stundensatz/,f:function(){bot('Feste Preise nennen wir hier nicht – sie hängen von Objekt, Fläche, Leistung und Rhythmus ab. Sie erhalten von uns ein <b>unverbindliches Angebot</b>, das genau zu Ihrem Objekt passt. Soll ich Ihre Anfrage aufnehmen?',['Angebot anfragen','Erreichbarkeit'])}},
+    {k:/büro|unterhalt|praxis|gemeinschaftsfl/,f:function(){bot(svc('Unterhaltsreinigung')+'<br>Passend dazu oft: Glas- und Bodenbelagsreinigung.',['Angebot anfragen','Glasreinigung','Leistungen'])}},
+    {k:/glas|fenster|scheibe|wintergarten/,f:function(){bot(svc('Glasreinigung')+'<br>'+svc('Fassadenreinigung'),['Angebot anfragen','Leistungen'])}},
+    {k:/fassad|graffiti|schmier/,f:function(){bot(svc('Fassadenreinigung')+'<br>'+svc('Graffitientfernung'),['Angebot anfragen','Leistungen'])}},
+    {k:/treppenhaus|treppe|hausflur|eingang/,f:function(){bot(svc('Treppenhausreinigung')+'<br>Für Hausverwaltungen oft kombiniert mit Hausmeisterservice und Winterdienst.',['Angebot anfragen','Hausmeisterservice'])}},
+    {k:/grundreinig|sonderreinig|wasserschaden/,f:function(){bot('Ja, auch <b>Grundreinigungen</b> übernehmen wir – zum Beispiel die regelmäßige Grundreinigung der Allgemeinflächen im Kö-Quartier oder diverse Grundreinigungen an der Derendorfer Allee (siehe Referenzen).',['Angebot anfragen','Referenzen'])}},
+    {k:/referenz|objekte|kunden/,f:function(){bot('Ein Auszug unserer Objekte in Düsseldorf: Grafenberger Allee, Kö-Quartier, Mörsenbroicher Weg und Derendorfer Allee. <a href="#referenzen" data-cbclose>Zu den Referenzen</a>',['Angebot anfragen','Bewertungen'])}},
+    {k:/hausmeister|objektbetreu|instandhalt/,f:function(){bot(svc('Hausmeisterservice'),['Angebot anfragen','Leistungen'])}},
+    {k:/garten|grünpfl|grünanl|grünfläch|hecke|rasen|außenanlage/,f:function(){bot(svc('Grünpflege'),['Angebot anfragen','Leistungen'])}},
+    {k:/winter|schnee|streu|glätte|glatteis/,f:function(){bot(svc('Winterdienst')+'<br>Für die Saison 2026/27 können Sie jetzt anfragen.',['Angebot anfragen','Leistungen'])}},
+    {k:/bau|neubau|bauend|renovier/,f:function(){bot(svc('Baureinigung'),['Angebot anfragen','Leistungen'])}},
+    {k:/tiefgarage|parkplatz|parkdeck|garage/,f:function(){bot(svc('Tiefgaragenreinigung')+'<br>'+svc('Parkplatzreinigung'),['Angebot anfragen','Leistungen'])}},
+    {k:/boden|parkett|teppich|fliese|naturstein/,f:function(){bot(svc('Bodenbelagsreinigung'),['Angebot anfragen','Leistungen'])}},
+    {k:/entrümpel|auflösung|keller|sperrm/,f:function(){bot(svc('Entrümpelung'),['Angebot anfragen','Leistungen'])}},
+    {k:/leistung|dienstleist|was macht|was bietet|bieten sie|angebot an|service/,f:function(){bot('Wir bieten 14 Leistungen aus einer Hand:<ul>'+Object.keys(S).map(function(n){return '<li>'+n+'</li>'}).join('')+'</ul>Zu welcher Leistung möchten Sie mehr wissen?',['Passenden Service finden','Angebot anfragen','Glasreinigung','Winterdienst'])}},
+    {k:/gebiet|wo sind|umgebung|region|stadt|düsseldorf|neuss|ratingen|kommen sie|fahrt/,f:function(){bot('Wir sind Ihr Partner für Sauberkeit in <b>Düsseldorf und Umgebung</b>. Ob Ihr Objekt dazugehört, klären wir gern kurz direkt:<br>'+waBtn('Hallo AP Gebäudeservice, liegt mein Objekt in Ihrem Einsatzgebiet? Ort: '),['Angebot anfragen','Erreichbarkeit'])}},
+    {k:/erreich|öffnungs|uhrzeit|wann|telefon|anruf|nummer|kontakt|mail|adresse|whatsapp/,f:function(){bot('So erreichen Sie uns – Montag bis Sonntag, 08:00 bis 18:00 Uhr:<ul><li>Telefon: '+TEL+'</li><li>E-Mail: <a href="mailto:info@ap-gebaeudeservice.de">info@ap-gebaeudeservice.de</a></li><li>Hoffeldstraße 104 (Halle 8), 40235 Düsseldorf</li></ul>'+waBtn('','WhatsApp öffnen'),['Angebot anfragen','Andere Frage'])}},
+    {k:/bewert|google|erfahrung|zufrieden|seriös/,f:function(){bot('Unsere Kundinnen und Kunden bewerten uns bei Google mit <b>5,0 von 5 Sternen</b> (51 Bewertungen). <a href="#bewertungen" data-cbclose>Bewertungen ansehen</a>',['Angebot anfragen','Leistungen'])}},
+    {k:/privat|einfamilien|wohnung/,f:function(){bot('Ja – ob gewerbliches oder privates Objekt, wir bieten maßgeschneiderte Lösungen. Für Privatkunden besonders gefragt: Fensterreinigung, Entrümpelung, Grünpflege und Winterdienst.',['Angebot anfragen','Passenden Service finden'])}},
+    {k:/reinigungsmittel|umwelt|nachhaltig|öko|chemie/,f:function(){bot('Wir achten auf umweltfreundliche Reinigungsmittel und ressourcenschonende Verfahren.',['Angebot anfragen','Andere Frage'])}},
+    {k:/^(hallo|hi|hey|guten|moin|servus)/,f:function(){bot('Hallo! Wobei kann ich Ihnen helfen?',MENU)}},
+    {k:/danke|super|perfekt|top|prima/,f:function(){bot('Sehr gern! Kann ich sonst noch etwas für Sie tun?',['Angebot anfragen','Andere Frage'])}},
+    {k:/andere frage|menü|start|zurück/,f:function(){bot('Wählen Sie ein Thema oder schreiben Sie Ihre Frage:',MENU)}}
+  ];
+  function startFlow(){st={flow:1,d:{}};
+    bot('Sehr gern nehme ich Ihre Angebotsanfrage auf – das dauert etwa eine Minute. Ihre Angaben bleiben nur in diesem Fenster und werden erst übertragen, wenn Sie selbst in WhatsApp auf „Senden“ tippen.<br><br><b>1/6 · Wie lautet Ihr Vor- und Nachname?</b>',['Abbrechen'])}
+  function flow(v){var d=st.d;
+    if(/^abbrechen$/i.test(v))return I[0].f();
+    if(st.flow===1){if(v.length<3||v.trim().split(/\s+/).length<2)return bot('Bitte geben Sie Ihren <b>Vor- und Nachnamen</b> an, z. B. „Anna Schmidt“.',['Abbrechen']);d.name=v;st.flow=2;return bot('Danke! <b>2/6 · Unter welcher Telefonnummer oder E-Mail-Adresse erreichen wir Sie?</b>',['Abbrechen'])}
+    if(st.flow===2){if(!(/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)||v.replace(/\D/g,'').length>=6))return bot('Das sieht noch nicht nach einer Telefonnummer oder E-Mail-Adresse aus – bitte noch einmal eingeben.',['Abbrechen']);d.kontakt=v;st.flow=3;return bot('<b>3/6 · Welche Dienstleistung wünschen Sie?</b> Wählen Sie aus oder schreiben Sie sie kurz.',LEIST.concat(['Abbrechen']))}
+    if(st.flow===3){d.leistung=v;st.flow=4;return bot('<b>4/6 · Um welche Objektart handelt es sich?</b>',OBJ.concat(['Abbrechen']))}
+    if(st.flow===4){d.objekt=v;st.flow=5;return bot('<b>5/6 · Wo befindet sich das Objekt?</b> (PLZ und Ort reichen)',['Abbrechen'])}
+    if(st.flow===5){if(v.length<3)return bot('Bitte geben Sie den Standort an, z. B. „40235 Düsseldorf“.',['Abbrechen']);d.ort=v;st.flow=6;return bot('<b>6/6 · Beschreiben Sie den Auftrag bitte kurz</b> – z. B. Fläche, Etagen, gewünschter Rhythmus oder Termin.',['Abbrechen'])}
+    if(st.flow===6){if(v.length<5)return bot('Ein, zwei Sätze helfen uns schon sehr. Was soll erledigt werden?',['Abbrechen']);d.text=v;st.flow=0;
+      var msg=['Hallo AP Gebäudeservice, ich möchte ein unverbindliches Angebot anfragen:','','👤 Name: '+d.name,'📞 Kontakt: '+d.kontakt,'🧽 Dienstleistung: '+d.leistung,'🏢 Objektart: '+d.objekt,'📍 Standort: '+d.ort,'📝 Auftrag: '+d.text,'','Vielen Dank, ich freue mich auf Ihre Rückmeldung!'].join('\n');
+      footWa.href=waLink(msg);
+      return bot('Vielen Dank! Hier ist Ihre Zusammenfassung:<div class="sum"><span><b>Name:</b> '+esc(d.name)+'</span><span><b>Kontakt:</b> '+esc(d.kontakt)+'</span><span><b>Dienstleistung:</b> '+esc(d.leistung)+'</span><span><b>Objektart:</b> '+esc(d.objekt)+'</span><span><b>Standort:</b> '+esc(d.ort)+'</span><span><b>Auftrag:</b> '+esc(d.text)+'</span></div>Mit dem Button öffnet sich WhatsApp mit Ihrer fertigen Nachricht – erst wenn Sie dort senden, erhalten wir die Anfrage.<br>'+waBtn(msg,'Anfrage jetzt über WhatsApp senden')+'<small class="alt">Lieber ohne WhatsApp? Nutzen Sie das <a href="#angebot" data-cbclose>Angebotsformular</a> oder rufen Sie an: '+TEL+'</small>',['Neu starten','Andere Frage'])}
+  }
+  function ask(q){q=q.trim();if(!q)return;say(esc(q),'u');
+    if(st.flow)return flow(q);
+    var l=q.toLowerCase();
+    for(var i=0;i<I.length;i++){if(I[i].k.test(l))return I[i].f(l,q)}
+    bot('Dazu kann ich Ihnen leider keine verbindliche Auskunft geben. Unser Team beantwortet Ihre Frage gern direkt:<br>'+waBtn('Hallo AP Gebäudeservice, ich habe eine Frage: '+q,'Frage per WhatsApp stellen'),['Leistungen','Angebot anfragen','Erreichbarkeit'])}
+  function open(o){var was=!cb.hidden;cb.hidden=!o;btn.setAttribute('aria-expanded',o?'true':'false');btn.setAttribute('aria-label',o?'Kundenberater schließen':'Digitalen Kundenberater öffnen');document.body.classList.toggle('cb-open',o);
+    if(o&&innerWidth<=640)document.documentElement.style.overflow='hidden';else document.documentElement.style.overflow='';
+    if(o&&!log.children.length){say('Herzlich willkommen bei AP Gebäudeservice! 👋<br><br>Schön, dass Sie da sind. Wie können wir Ihnen weiterhelfen? Ich unterstütze Sie gerne bei Fragen zu unseren Dienstleistungen und bei Ihrer Angebotsanfrage.');chips(MENU)}
+    if(o&&!was&&matchMedia('(hover:hover)').matches)setTimeout(function(){inp.focus()},80);
+    if(!o&&was)btn.focus({preventScroll:true})}
+  btn.addEventListener('click',function(){open(cb.hidden)});
+  document.getElementById('cb-x').addEventListener('click',function(){open(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!cb.hidden)open(false)});
+  qs.addEventListener('click',function(e){var b=e.target.closest('button');if(b)ask(b.textContent)});
+  document.getElementById('cb-f').addEventListener('submit',function(e){e.preventDefault();var v=inp.value;inp.value='';ask(v)});
+  log.addEventListener('click',function(e){if(e.target.closest('[data-cbclose]'))open(false)});
+  var burger=document.querySelector('.burger');if(burger)burger.addEventListener('click',function(){open(false)});
+})();
+</script>
+
 </body>
 </html>
