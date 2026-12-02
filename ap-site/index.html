@@ -119,8 +119,8 @@
 
   /* Hero mit Wisch-Effekt */
   .hero{position:relative;min-height:calc(100svh - var(--navh) - 60px);display:flex;align-items:flex-end;color:#fff;overflow:hidden;padding:110px 0 70px;background:#0d1014}
-  .hero .img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 30%}
-  .hero .fog{position:absolute;inset:0;background:url(img/hero-1920.webp) 62% 30%/cover;filter:blur(7px) grayscale(.6) brightness(.75) sepia(.25);transform:scale(1.04);
+  .hero .img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+  .hero .fog{position:absolute;inset:0;background:url(img/hero-1920.webp) center/cover;filter:blur(7px) grayscale(.6) brightness(.75) sepia(.25);transform:scale(1.04);
     animation:rinse 1.7s .15s cubic-bezier(.5,.05,.4,1) forwards}
   .hero .fog::after{content:"";position:absolute;inset:0;background:
      radial-gradient(circle at 20% 30%,rgba(120,110,90,.35) 0 6%,transparent 7%),radial-gradient(circle at 60% 70%,rgba(120,110,90,.3) 0 5%,transparent 6%),
@@ -457,7 +457,7 @@
 
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
 
-<div class="draft">Neugestaltungs-Entwurf von LDWebdesign (Leon Dudziak) · Keine offizielle Website · Inhalte und Fotos von ap-gebaeudeservice.de, Titelbild: Beispielfoto (Unsplash)</div>
+<div class="draft">Neugestaltungs-Entwurf von LDWebdesign (Leon Dudziak) · Keine offizielle Website · Inhalte und Fotos von ap-gebaeudeservice.de</div>
 
 <div class="top">
   <div class="wrap">
@@ -512,7 +512,7 @@
 <section class="hero" id="top" aria-labelledby="hero-h">
   <picture>
     <source media="(max-width:900px)" srcset="img/hero-1000.webp">
-    <img class="img" src="img/hero-1920.webp" alt="Reinigungskraft saugt den Teppichboden eines modernen Büros mit Glaswänden" width="1920" height="1536" fetchpriority="high">
+    <img class="img" src="img/hero-1920.webp" alt="Moderne Glasfassade eines Bürogebäudes, von unten fotografiert" width="1920" height="1080" fetchpriority="high">
   </picture>
   <div class="fog" aria-hidden="true"></div>
   <div class="water" aria-hidden="true"><div class="body"></div><div class="foam"></div>
